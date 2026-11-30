@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusConnect student productivity hub">
+  <title>CampusConnect — Student Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="CampusConnect home"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Connect</span></span></a>
+    <div class="workspace"><span class="avatar">KRK</span><span><b>Krashika's workspace</b><small>Student account</small></span><span class="chevron">⌄</span></div>
+    <nav aria-label="Main navigation">
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="tasks"><span>☑</span> My assignments <span class="nav-count" id="navCount">4</span></button>
+      <button class="nav-item" data-view="calendar"><span>▦</span> Calendar</button>
+      <button class="nav-item" data-view="resources"><span>▤</span> Study resources</button>
+      <p class="nav-label second-label">PERSONAL</p>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><b>Need a little help?</b><p>Make progress one task at a time.</p><button id="helpBtn">View productivity tips <span>→</span></button></div><div class="sidebar-foot">© 2026 CampusConnect</div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button><button class="icon-btn notification" aria-label="Notifications">♧<i></i></button><span class="top-avatar">RK</span></div></header>
+    <section class="content">
+      <div class="welcome-row"><div><p class="eyebrow" id="dateLabel">MONDAY, NOVEMBER 30, 2026</p><h1 id="viewTitle">Good morning,Krashika <span class="wave">✦</span></h1><p class="subhead" id="viewSub">Here's what's happening with your studies today.</p></div><button class="primary-btn" id="addTaskBtn"><span>＋</span> Add assignment</button></div>
+
+      <div class="view" id="overviewView">
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Assignments due</span><span class="stat-icon purple">▣</span></div><strong id="dueStat">4</strong><div class="stat-foot"><span class="dot purple-dot"></span> Keep your momentum going</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed this week</span><span class="stat-icon green">✓</span></div><strong id="completeStat">6</strong><div class="stat-foot"><span class="trend">↗ 20%</span> vs. last week</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Study time</span><span class="stat-icon orange">◷</span></div><strong>12.5 <small>hrs</small></strong><div class="stat-foot"><span class="dot orange-dot"></span> Your weekly goal is 15 hrs</div><div class="progress"><span style="width:83%"></span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel assignments-panel"><div class="panel-head"><div><h2>Upcoming assignments</h2><p>Stay on top of your coursework</p></div><button class="text-btn" data-goto="tasks">View all <span>→</span></button></div><div class="assignment-list" id="upcomingList"></div></section>
+          <section class="panel focus-panel"><div class="panel-head"><div><h2>Today's focus</h2><p>A small plan makes a big difference</p></div><span class="focus-spark">✦</span></div><div class="focus-date"><div class="date-tile"><b>30</b><span>NOV</span></div><div><b>Make today count</b><p>Choose one important task and start there.</p></div></div><div class="focus-checklist"><label><input type="checkbox"> Review lecture notes</label><label><input type="checkbox"> Take a 10-minute break</label><label><input type="checkbox"> Plan tomorrow's priorities</label></div><div class="quote">“You don't have to see the whole staircase, just take the first step.”<small>— Martin Luther King Jr.</small></div></section>
+        </div>
+        <section class="panel progress-panel"><div class="panel-head"><div><h2>Your weekly progress</h2><p>You're building a great study rhythm</p></div><span class="week-pill">This week <span>⌄</span></span></div><div class="week-chart" aria-label="Study hours bar chart"><div class="chart-y"><span>4h</span><span>3h</span><span>2h</span><span>1h</span><span>0h</span></div><div class="chart-bars"><div class="bar-col"><div class="bar" style="height:45%"></div><span>Mon</span></div><div class="bar-col"><div class="bar" style="height:70%"></div><span>Tue</span></div><div class="bar-col"><div class="bar" style="height:55%"></div><span>Wed</span></div><div class="bar-col"><div class="bar today" style="height:82%"></div><span>Thu</span></div><div class="bar-col"><div class="bar" style="height:36%"></div><span>Fri</span></div><div class="bar-col"><div class="bar empty" style="height:8%"></div><span>Sat</span></div><div class="bar-col"><div class="bar empty" style="height:8%"></div><span>Sun</span></div></div></div></section>
+      </div>
+
+      <div class="view hidden" id="tasksView"><section class="panel"><div class="panel-head"><div><h2>My assignments</h2><p>Manage your coursework and deadlines.</p></div><div class="filter-row"><select id="taskFilter" aria-label="Filter assignments"><option value="all">All assignments</option><option value="pending">In progress</option><option value="done">Completed</option></select><button class="primary-btn small" id="addTaskBtn2">＋ Add</button></div></div><div id="allTasksList" class="assignment-list"></div></section></div>
+      <div class="view hidden" id="calendarView"><section class="panel"><div class="panel-head"><div><h2>Calendar</h2><p>A quick look at your upcoming deadlines.</p></div></div><div class="calendar-note"><span class="calendar-icon">▦</span><div><b>May 2026</b><p>Use the assignments list to add and track your deadlines.</p></div></div><div id="calendarList" class="calendar-list"></div></section></div>
+      <div class="view hidden" id="resourcesView"><section class="panel"><div class="panel-head"><div><h2>Study resources</h2><p>Keep your learning materials in one place.</p></div></div><div class="resource-grid"><article class="resource-card"><span class="resource-icon purple">▤</span><h3>Lecture notes</h3><p>Organize notes by subject and revisit key concepts.</p><button class="text-btn resource-tip" data-tip="Tip: Add your course notes to a folder named by subject.">Study tip →</button></article><article class="resource-card"><span class="resource-icon green">▶</span><h3>Video lessons</h3><p>Save useful tutorials and course videos for revision.</p><button class="text-btn resource-tip" data-tip="Tip: Keep a short list of videos to watch during focused study sessions.">Study tip →</button></article><article class="resource-card"><span class="resource-icon orange">✎</span><h3>Practice questions</h3><p>Build confidence by practicing a little every day.</p><button class="text-btn resource-tip" data-tip="Tip: Review mistakes after each practice set to strengthen recall.">Study tip →</button></article></div></section></div>
+      <div class="view hidden" id="settingsView"><section class="panel settings-panel"><div class="panel-head"><div><h2>Settings</h2><p>Personalize your CampusConnect experience.</p></div></div><label class="setting-row"><span><b>Dark appearance</b><small>Switch between light and dark themes.</small></span><input type="checkbox" id="themeToggle"></label><label class="setting-row"><span><b>Show welcome message</b><small>Keep the greeting on your overview.</small></span><input type="checkbox" checked id="welcomeToggle"></label><button class="secondary-btn" id="resetBtn">Reset demo data</button></section></div>
+    </section>
+  </main>
+
+  <dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="dialog-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Add an assignment</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div><label>Assignment title<input id="taskTitle" required maxlength="80" placeholder="e.g. Research methods report"></label><div class="form-row"><label>Subject<input id="taskSubject" required placeholder="e.g. Design"></label><label>Due date<input id="taskDate" type="date" required></label></div><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveTaskBtn" value="default">Save assignment</button></div></form></dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
